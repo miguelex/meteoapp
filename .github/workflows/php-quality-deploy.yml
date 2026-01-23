@@ -37,18 +37,15 @@ jobs:
           php-version: '8.2'
       - name: Install dependencies
         run: composer install --no-dev --optimize-autoloader
-      - name: Deploy via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Deploy via SFTP
+        uses: appleboy/scp-action@v0.1.7
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          host: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_PATH }}
-          local-dir: ./
-          exclude: |
-            **/.git*
-            **/.github/**
-            **/tests/**
-            **/node_modules/**
-            **/vendor/**
-            **/*.md
+          port: ${{ secrets.FTP_PORT }}
+          source: "."
+          target: ${{ secrets.FTP_PATH }}
+          rm: true
+          overwrite: true
+          
