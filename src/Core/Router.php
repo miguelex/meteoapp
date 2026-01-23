@@ -43,7 +43,7 @@ class Router
         }
 
         $handler = $this->routes[$method][$path];
-        
+
         return $handler();
     }
 

@@ -21,7 +21,7 @@ use App\Core\Router;
 $router = new Router();
 
 // Registrar rutas
-$router->get('/', function() {
+$router->get('/', function () {
     return '
     <!DOCTYPE html>
     <html lang="es">
@@ -101,12 +101,13 @@ $router->get('/', function() {
     ';
 });
 
-$router->get('/test', function() {
+$router->get('/test', function () {
     return 'Hello World desde /test';
 });
 
-$router->get('/api/status', function() {
+$router->get('/api/status', function () {
     header('Content-Type: application/json');
+
     return json_encode([
         'status' => 'ok',
         'app' => env('APP_NAME', 'Meteo App'),
