@@ -1,8 +1,9 @@
 <?php
+
 namespace Tests;
 
-use PHPUnit\Framework\TestCase;
 use App\Example;
+use PHPUnit\Framework\TestCase;
 
 final class ExampleTest extends TestCase
 {

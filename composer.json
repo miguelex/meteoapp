@@ -1,14 +1,20 @@
 {
-  "name": "miguelex/php-project-template",
-  "description": "Template PHP puro con CI/CD y desarrollo ágil en Windows",
+  "name": "miguelex/meteoapp",
+  "description": "Aplicación meteorológica con PHP puro - Proyecto de aprendizaje con TDD",
   "type": "project",
+  "license": "MIT",
   "require": {
-    "php": "^8.1"
+    "php": "^8.1",
+    "guzzlehttp/guzzle": "^7.8",
+    "vlucas/phpdotenv": "^5.6"
   },
   "autoload": {
     "psr-4": {
       "App\\": "src/"
-    }
+    },
+    "files": [
+      "src/Helpers/helpers.php"
+    ]
   },
   "autoload-dev": {
     "psr-4": {
@@ -22,16 +28,25 @@
     "phpunit/phpunit": "^10.5"
   },
   "scripts": {
+    "test": "vendor/bin/phpunit",
+    "test:coverage": "vendor/bin/phpunit --coverage-html coverage",
+    "stan": "vendor/bin/phpstan analyse src tests --level=8",
+    "rector": "vendor/bin/rector process src --dry-run",
+    "rector:fix": "vendor/bin/rector process src",
+    "pint": "vendor/bin/pint",
+    "pint:test": "vendor/bin/pint --test",
+    "check": [
+      "@pint:test",
+      "@stan",
+      "@test"
+    ],
     "lint": [
-      "vendor/bin/pint --test",
-      "vendor/bin/phpstan analyse"
+      "@pint:test",
+      "@stan"
     ],
     "fix": [
-      "vendor/bin/pint",
-      "vendor/bin/rector process"
-    ],
-    "test": [
-      "vendor/bin/phpunit"
+      "@pint",
+      "@rector:fix"
     ],
     "start-server": "php -S localhost:8000 -t public",
     "watch-tests": "php vendor/bin/phpunit --watch src tests",
@@ -43,5 +58,9 @@
     ]
   },
   "minimum-stability": "stable",
-  "prefer-stable": true
+  "prefer-stable": true,
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true
+  }
 }

@@ -1,0 +1,32 @@
+# Vendor (Composer)
+/vendor/
+
+# Environment
+.env
+.env.backup
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Storage
+/storage/cache/*
+/storage/logs/*
+!storage/cache/.gitkeep
+!storage/logs/.gitkeep
+
+# Testing
+/coverage/
+.phpunit.result.cache
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node (si usamos npm después)
+node_modules/
+npm-debug.log
