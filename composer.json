@@ -49,13 +49,9 @@
       "@rector:fix"
     ],
     "start-server": "php -S localhost:8000 -t public",
-    "watch-tests": "php vendor/bin/phpunit --watch src tests",
+    "watch-tests": "powershell -ExecutionPolicy Bypass -File watch-tests.ps1",
     "watch-lint": "powershell -ExecutionPolicy Bypass -File watch-lint.ps1",
-    "dev": [
-      "start /B composer start-server",
-      "start /B composer watch-tests",
-      "start /B composer watch-lint"
-    ]
+    "dev": "powershell -ExecutionPolicy Bypass -File dev.ps1"
   },
   "minimum-stability": "stable",
   "prefer-stable": true,
