@@ -1,0 +1,47 @@
+{
+  "name": "miguelex/php-project-template",
+  "description": "Template PHP puro con CI/CD y desarrollo ágil en Windows",
+  "type": "project",
+  "require": {
+    "php": "^8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^1.11",
+    "rector/rector": "^1.0",
+    "laravel/pint": "^1.14",
+    "phpunit/phpunit": "^10.5"
+  },
+  "scripts": {
+    "lint": [
+      "vendor/bin/pint --test",
+      "vendor/bin/phpstan analyse"
+    ],
+    "fix": [
+      "vendor/bin/pint",
+      "vendor/bin/rector process"
+    ],
+    "test": [
+      "vendor/bin/phpunit"
+    ],
+    "start-server": "php -S localhost:8000 -t public",
+    "watch-tests": "php vendor/bin/phpunit --watch src tests",
+    "watch-lint": "powershell -ExecutionPolicy Bypass -File watch-lint.ps1",
+    "dev": [
+      "start /B composer start-server",
+      "start /B composer watch-tests",
+      "start /B composer watch-lint"
+    ]
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
